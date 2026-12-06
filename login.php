@@ -22,8 +22,10 @@
 		$password = $_POST['password'];
 
 		// Verify for correct username and password
-		$query = "SELECT * FROM staff WHERE email_address='$email'";
-		$result = $mysqli->query($query);
+		$stmt = $mysqli->prepare("SELECT * FROM staff WHERE email_address=?");
+		$stmt->bind_param("s", $email);
+		$stmt->execute();
+		$result = $stmt->get_result();
 		
 		// Check if any row came back
 		if ($result->num_rows === 1) {
